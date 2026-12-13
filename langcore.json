@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "name": {
+    "zh-CN": "哈吉米 · 公开测试版",
+    "en": "Hajimi · Public test pack"
+  },
+  "description": "Gemini / Nano Banana 3 素材，Codex 完成构建；基于语核 LangCore。哈吉米素材 CC0，无需署名。",
+  "license": "CC0-1.0",
+  "characters": [
+    "public/characters/hajimi/pack.json"
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "hajimi",
+  "collection": "local",
+  "order": 6,
+  "accent": "#A78BFA",
+  "assetBase": "./characters/hajimi",
+  "rig": "rig.json",
+  "avatar": {
+    "candidates": [
+      "avatar.png",
+      "parts/face_base.png"
+    ],
+    "badgeStyle": "portrait"
+  },
+  "render": {
+    "bangsShadow": {
+      "alpha": 0.12,
+      "offsetY": 5.0
+    },
+    "eyeGaze": {
+      "irisX": 4.2,
+      "irisUpY": 2.6,
+      "irisDownY": 3.0,
+      "pupilX": 4.2,
+      "pupilUpY": 2.6,
+      "pupilDownY": 3.0,
+      "highlightMainX": 5.0,
+      "highlightMainY": 3.2,
+      "highlightSubX": 3.6,
+      "highlightSubY": 2.2
+    }
+  },
+  "props": [],
+  "license": "CC0-1.0",
+  "i18n": {
+    "zh-CN": {
+      "name": "哈吉米",
+      "studioTitle": "哈吉米 Studio",
+      "tagline": "星空异瞳猫娘 · 37 件",
+      "featureHint": "三段摆动猫尾、星坠发饰与双侧星坠飘带",
+      "keywords": "哈吉米 哈基米 猫娘 猫耳 猫尾 异色瞳 hajimi cat girl 换角色 switch character"
+    },
+    "zh-TW": {
+      "name": "哈吉米",
+      "studioTitle": "哈吉米 Studio",
+      "tagline": "星空異瞳貓娘 · 37 件",
+      "featureHint": "三段擺動貓尾、星墜髮飾與雙側星墜飄帶",
+      "keywords": "哈吉米 哈基米 貓娘 貓耳 貓尾 異色瞳 hajimi"
+    },
+    "en": {
+      "name": "Hajimi",
+      "studioTitle": "Hajimi Studio",
+      "tagline": "Starry heterochromia cat girl · 37 parts",
+      "featureHint": "Swaying cat tail, star hair clip & star-tipped coat ribbons",
+      "keywords": "hajimi cat girl ears tail heterochromia switch character"
+    },
+    "ja": {
+      "name": "ハジミ",
+      "studioTitle": "ハジミ Studio",
+      "tagline": "星空オッドアイ猫娘 · 37パーツ",
+      "featureHint": "揺れる猫しっぽ・星の髪飾り・星飾りのリボン",
+      "keywords": "ハジミ 猫娘 猫耳 しっぽ オッドアイ キャラ切替"
+    },
+    "ko": {
+      "name": "하지미",
+      "studioTitle": "하지미 Studio",
+      "tagline": "별빛 오드아이 고양이 소녀 · 37파츠",
+      "featureHint": "흔들리는 고양이 꼬리·별 머리장식·별 장식 리본",
+      "keywords": "하지미 고양이 소녀 귀 꼬리 오드아이 캐릭터 전환"
+    }
+  }
+}

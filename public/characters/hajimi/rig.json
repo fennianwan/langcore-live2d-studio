@@ -1,0 +1,848 @@
+{
+  "schema": 2,
+  "modelName": "hajimi-nb3",
+  "version": "1.0.0",
+  "canvasWidth": 864,
+  "canvasHeight": 1152,
+  "headPivot": [
+    432.0,
+    284.5
+  ],
+  "neckPivot": [
+    432.0,
+    307.0
+  ],
+  "eyeLCenter": [
+    464.9,
+    224.3
+  ],
+  "eyeRCenter": [
+    398.4,
+    224.4
+  ],
+  "mouthCenter": [
+    432.5,
+    260.3
+  ],
+  "parts": [
+    {
+      "id": "back_hair",
+      "name": "Back Hair",
+      "nameZh": "后发",
+      "group": "hair",
+      "zIndex": 0,
+      "pivot": [
+        432.0,
+        242.34
+      ],
+      "meshCols": 16,
+      "meshRows": 14,
+      "src": "./characters/hajimi/parts/back_hair.png",
+      "bounds": {
+        "x": 88,
+        "y": 88,
+        "w": 673,
+        "h": 624
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "whale_tail",
+      "name": "Cat Tail",
+      "nameZh": "猫尾",
+      "group": "accessory",
+      "zIndex": 1,
+      "pivot": [
+        432.0,
+        619.4
+      ],
+      "meshCols": 16,
+      "meshRows": 14,
+      "src": "./characters/hajimi/parts/whale_tail.png",
+      "bounds": {
+        "x": 214,
+        "y": 606,
+        "w": 269,
+        "h": 370
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "arm_R",
+      "name": "Arm R",
+      "nameZh": "右臂",
+      "group": "body",
+      "zIndex": 2,
+      "pivot": [
+        375.56,
+        316.6
+      ],
+      "meshCols": 10,
+      "meshRows": 14,
+      "src": "./characters/hajimi/parts/arm_R.png",
+      "bounds": {
+        "x": 177,
+        "y": 297,
+        "w": 228,
+        "h": 340
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "arm_L",
+      "name": "Arm L",
+      "nameZh": "左臂",
+      "group": "body",
+      "zIndex": 3,
+      "pivot": [
+        487.97,
+        316.6
+      ],
+      "meshCols": 10,
+      "meshRows": 14,
+      "src": "./characters/hajimi/parts/arm_L.png",
+      "bounds": {
+        "x": 459,
+        "y": 297,
+        "w": 228,
+        "h": 340
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "body_inner",
+      "name": "Body",
+      "nameZh": "身体",
+      "group": "body",
+      "zIndex": 4,
+      "pivot": [
+        432.0,
+        346.52
+      ],
+      "meshCols": 16,
+      "meshRows": 36,
+      "src": "./characters/hajimi/parts/body_inner.png",
+      "bounds": {
+        "x": 272,
+        "y": 229,
+        "w": 320,
+        "h": 910
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "neck_shadow",
+      "name": "Neck Shadow",
+      "nameZh": "颈部阴影",
+      "group": "body",
+      "zIndex": 5,
+      "pivot": [
+        432.0,
+        289.52
+      ],
+      "meshCols": 6,
+      "meshRows": 4,
+      "src": "./characters/hajimi/parts/neck_shadow.png",
+      "bounds": {
+        "x": 398,
+        "y": 265,
+        "w": 68,
+        "h": 51
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "body_inner"
+    },
+    {
+      "id": "ribbon_R",
+      "name": "Coat Ribbon R",
+      "nameZh": "右星坠飘带",
+      "group": "accessory",
+      "zIndex": 6,
+      "pivot": [
+        372.38,
+        492.16
+      ],
+      "meshCols": 6,
+      "meshRows": 12,
+      "src": "./characters/hajimi/parts/ribbon_R.png",
+      "bounds": {
+        "x": 161,
+        "y": 484,
+        "w": 280,
+        "h": 422
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "ribbon_L",
+      "name": "Coat Ribbon L",
+      "nameZh": "左星坠飘带",
+      "group": "accessory",
+      "zIndex": 7,
+      "pivot": [
+        491.46,
+        492.16
+      ],
+      "meshCols": 6,
+      "meshRows": 12,
+      "src": "./characters/hajimi/parts/ribbon_L.png",
+      "bounds": {
+        "x": 423,
+        "y": 484,
+        "w": 293,
+        "h": 420
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "head_fin_R",
+      "name": "Cat Ear R",
+      "nameZh": "右猫耳",
+      "group": "head",
+      "zIndex": 8,
+      "pivot": [
+        349.09,
+        147.45
+      ],
+      "meshCols": 8,
+      "meshRows": 8,
+      "src": "./characters/hajimi/parts/head_fin_R.png",
+      "bounds": {
+        "x": 322,
+        "y": 69,
+        "w": 86,
+        "h": 108
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "head_fin_L",
+      "name": "Cat Ear L",
+      "nameZh": "左猫耳",
+      "group": "head",
+      "zIndex": 9,
+      "pivot": [
+        509.94,
+        135.62
+      ],
+      "meshCols": 8,
+      "meshRows": 8,
+      "src": "./characters/hajimi/parts/head_fin_L.png",
+      "bounds": {
+        "x": 457,
+        "y": 69,
+        "w": 86,
+        "h": 87
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "face_base",
+      "name": "Face",
+      "nameZh": "脸",
+      "group": "head",
+      "zIndex": 10,
+      "pivot": [
+        432.0,
+        284.52
+      ],
+      "meshCols": 14,
+      "meshRows": 14,
+      "src": "./characters/hajimi/parts/face_base.png",
+      "bounds": {
+        "x": 359,
+        "y": 120,
+        "w": 146,
+        "h": 176
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "nose",
+      "name": "Nose",
+      "nameZh": "鼻子",
+      "group": "face",
+      "zIndex": 11,
+      "pivot": [
+        432.0,
+        245.1
+      ],
+      "meshCols": 2,
+      "meshRows": 2,
+      "src": "./characters/hajimi/parts/nose.png",
+      "bounds": {
+        "x": 422,
+        "y": 236,
+        "w": 20,
+        "h": 19
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "blush",
+      "name": "Blush",
+      "nameZh": "害羞红晕",
+      "group": "face",
+      "zIndex": 12,
+      "pivot": [
+        432.0,
+        247.03
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./characters/hajimi/parts/blush.png",
+      "bounds": {
+        "x": 370,
+        "y": 223,
+        "w": 124,
+        "h": 49
+      },
+      "visible": true,
+      "opacity": 0.7
+    },
+    {
+      "id": "eye_R_sclera",
+      "name": "Eye R sclera",
+      "nameZh": "右眼白",
+      "group": "face",
+      "zIndex": 13,
+      "pivot": [
+        398.39,
+        224.39
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/hajimi/parts/eye_R_sclera.png",
+      "bounds": {
+        "x": 373,
+        "y": 210,
+        "w": 49,
+        "h": 39
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_iris",
+      "name": "Eye R iris",
+      "nameZh": "右虹膜",
+      "group": "face",
+      "zIndex": 14,
+      "pivot": [
+        398.39,
+        224.39
+      ],
+      "meshCols": 6,
+      "meshRows": 6,
+      "src": "./characters/hajimi/parts/eye_R_iris.png",
+      "bounds": {
+        "x": 372,
+        "y": 205,
+        "w": 48,
+        "h": 39
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_R_sclera"
+    },
+    {
+      "id": "eye_R_starry",
+      "name": "Eye R starry",
+      "nameZh": "右星星眼",
+      "group": "face",
+      "zIndex": 15,
+      "pivot": [
+        398.39,
+        224.39
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/hajimi/parts/eye_R_starry.png",
+      "bounds": {
+        "x": 371,
+        "y": 196,
+        "w": 51,
+        "h": 55
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_R_sclera"
+    },
+    {
+      "id": "eye_R_lashes_lower",
+      "name": "Eye R lower lashes",
+      "nameZh": "右下睫毛",
+      "group": "face",
+      "zIndex": 16,
+      "pivot": [
+        398.39,
+        224.39
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./characters/hajimi/parts/eye_R_lashes_lower.png",
+      "bounds": {
+        "x": 372,
+        "y": 215,
+        "w": 44,
+        "h": 30
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_lashes_upper",
+      "name": "Eye R upper lashes",
+      "nameZh": "右上睫毛",
+      "group": "face",
+      "zIndex": 17,
+      "pivot": [
+        398.39,
+        218.39
+      ],
+      "meshCols": 10,
+      "meshRows": 4,
+      "src": "./characters/hajimi/parts/eye_R_lashes_upper.png",
+      "bounds": {
+        "x": 363,
+        "y": 198,
+        "w": 61,
+        "h": 35
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_crease",
+      "name": "Eye R crease",
+      "nameZh": "右双眼皮",
+      "group": "face",
+      "zIndex": 18,
+      "pivot": [
+        398.39,
+        212.39
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./characters/hajimi/parts/eye_R_crease.png",
+      "bounds": {
+        "x": 389,
+        "y": 198,
+        "w": 34,
+        "h": 24
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_closed",
+      "name": "Eye R closed",
+      "nameZh": "右闭眼笑",
+      "group": "face",
+      "zIndex": 19,
+      "pivot": [
+        398.39,
+        224.39
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/hajimi/parts/eye_R_closed.png",
+      "bounds": {
+        "x": 363,
+        "y": 209,
+        "w": 62,
+        "h": 57
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_sclera",
+      "name": "Eye L sclera",
+      "nameZh": "左眼白",
+      "group": "face",
+      "zIndex": 20,
+      "pivot": [
+        464.91,
+        224.29
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/hajimi/parts/eye_L_sclera.png",
+      "bounds": {
+        "x": 442,
+        "y": 210,
+        "w": 49,
+        "h": 39
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_iris",
+      "name": "Eye L iris",
+      "nameZh": "左虹膜",
+      "group": "face",
+      "zIndex": 21,
+      "pivot": [
+        464.91,
+        224.29
+      ],
+      "meshCols": 6,
+      "meshRows": 6,
+      "src": "./characters/hajimi/parts/eye_L_iris.png",
+      "bounds": {
+        "x": 443,
+        "y": 205,
+        "w": 48,
+        "h": 39
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_L_sclera"
+    },
+    {
+      "id": "eye_L_starry",
+      "name": "Eye L starry",
+      "nameZh": "左星星眼",
+      "group": "face",
+      "zIndex": 22,
+      "pivot": [
+        464.91,
+        224.29
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/hajimi/parts/eye_L_starry.png",
+      "bounds": {
+        "x": 441,
+        "y": 196,
+        "w": 51,
+        "h": 55
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_L_sclera"
+    },
+    {
+      "id": "eye_L_lashes_lower",
+      "name": "Eye L lower lashes",
+      "nameZh": "左下睫毛",
+      "group": "face",
+      "zIndex": 23,
+      "pivot": [
+        464.91,
+        224.29
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./characters/hajimi/parts/eye_L_lashes_lower.png",
+      "bounds": {
+        "x": 447,
+        "y": 213,
+        "w": 45,
+        "h": 32
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_lashes_upper",
+      "name": "Eye L upper lashes",
+      "nameZh": "左上睫毛",
+      "group": "face",
+      "zIndex": 24,
+      "pivot": [
+        464.91,
+        218.29
+      ],
+      "meshCols": 10,
+      "meshRows": 4,
+      "src": "./characters/hajimi/parts/eye_L_lashes_upper.png",
+      "bounds": {
+        "x": 439,
+        "y": 197,
+        "w": 62,
+        "h": 39
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_crease",
+      "name": "Eye L crease",
+      "nameZh": "左双眼皮",
+      "group": "face",
+      "zIndex": 25,
+      "pivot": [
+        464.91,
+        212.29
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./characters/hajimi/parts/eye_L_crease.png",
+      "bounds": {
+        "x": 441,
+        "y": 197,
+        "w": 36,
+        "h": 24
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_closed",
+      "name": "Eye L closed",
+      "nameZh": "左闭眼笑",
+      "group": "face",
+      "zIndex": 26,
+      "pivot": [
+        464.91,
+        224.29
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/hajimi/parts/eye_L_closed.png",
+      "bounds": {
+        "x": 439,
+        "y": 208,
+        "w": 62,
+        "h": 58
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_cavity",
+      "name": "Mouth open",
+      "nameZh": "张嘴(虎牙)",
+      "group": "face",
+      "zIndex": 27,
+      "pivot": [
+        432.48,
+        260.26
+      ],
+      "meshCols": 8,
+      "meshRows": 6,
+      "src": "./characters/hajimi/parts/mouth_cavity.png",
+      "bounds": {
+        "x": 407,
+        "y": 242,
+        "w": 50,
+        "h": 42
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_pout",
+      "name": "Mouth pout",
+      "nameZh": "嘟嘴",
+      "group": "face",
+      "zIndex": 28,
+      "pivot": [
+        432.48,
+        260.26
+      ],
+      "meshCols": 6,
+      "meshRows": 6,
+      "src": "./characters/hajimi/parts/mouth_pout.png",
+      "bounds": {
+        "x": 417,
+        "y": 247,
+        "w": 31,
+        "h": 28
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_closed",
+      "name": "Mouth closed",
+      "nameZh": "闭嘴",
+      "group": "face",
+      "zIndex": 29,
+      "pivot": [
+        432.48,
+        260.26
+      ],
+      "meshCols": 8,
+      "meshRows": 2,
+      "src": "./characters/hajimi/parts/mouth_closed.png",
+      "bounds": {
+        "x": 411,
+        "y": 249,
+        "w": 42,
+        "h": 23
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "brow_R",
+      "name": "Brow R",
+      "nameZh": "右眉",
+      "group": "face",
+      "zIndex": 30,
+      "pivot": [
+        397.57,
+        191.3
+      ],
+      "meshCols": 8,
+      "meshRows": 2,
+      "src": "./characters/hajimi/parts/brow_R.png",
+      "bounds": {
+        "x": 369,
+        "y": 179,
+        "w": 54,
+        "h": 27
+      },
+      "visible": true,
+      "opacity": 0.4
+    },
+    {
+      "id": "brow_L",
+      "name": "Brow L",
+      "nameZh": "左眉",
+      "group": "face",
+      "zIndex": 31,
+      "pivot": [
+        465.3,
+        191.09
+      ],
+      "meshCols": 8,
+      "meshRows": 2,
+      "src": "./characters/hajimi/parts/brow_L.png",
+      "bounds": {
+        "x": 441,
+        "y": 180,
+        "w": 54,
+        "h": 26
+      },
+      "visible": true,
+      "opacity": 0.4
+    },
+    {
+      "id": "hair_side_R",
+      "name": "Side Hair R",
+      "nameZh": "右侧发",
+      "group": "hair",
+      "zIndex": 32,
+      "pivot": [
+        332.51,
+        152.99
+      ],
+      "meshCols": 10,
+      "meshRows": 16,
+      "src": "./characters/hajimi/parts/hair_side_R.png",
+      "bounds": {
+        "x": 88,
+        "y": 135,
+        "w": 313,
+        "h": 548
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "hair_side_L",
+      "name": "Side Hair L",
+      "nameZh": "左侧发",
+      "group": "hair",
+      "zIndex": 33,
+      "pivot": [
+        538.97,
+        147.07
+      ],
+      "meshCols": 10,
+      "meshRows": 16,
+      "src": "./characters/hajimi/parts/hair_side_L.png",
+      "bounds": {
+        "x": 457,
+        "y": 129,
+        "w": 303,
+        "h": 564
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "hair_bangs",
+      "name": "Bangs",
+      "nameZh": "刘海",
+      "group": "hair",
+      "zIndex": 34,
+      "pivot": [
+        432.0,
+        148.44
+      ],
+      "meshCols": 14,
+      "meshRows": 12,
+      "src": "./characters/hajimi/parts/hair_bangs.png",
+      "bounds": {
+        "x": 325,
+        "y": 88,
+        "w": 226,
+        "h": 193
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "head_fin_L_star",
+      "name": "Star Clip",
+      "nameZh": "星坠发饰",
+      "group": "head",
+      "zIndex": 35,
+      "pivot": [
+        509.94,
+        135.62
+      ],
+      "meshCols": 6,
+      "meshRows": 12,
+      "src": "./characters/hajimi/parts/head_fin_L_star.png",
+      "bounds": {
+        "x": 478,
+        "y": 118,
+        "w": 80,
+        "h": 168
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "ahoge",
+      "name": "Ahoge",
+      "nameZh": "呆毛",
+      "group": "hair",
+      "zIndex": 36,
+      "pivot": [
+        428.65,
+        106.52
+      ],
+      "meshCols": 6,
+      "meshRows": 6,
+      "src": "./characters/hajimi/parts/ahoge.png",
+      "bounds": {
+        "x": 404,
+        "y": 49,
+        "w": 69,
+        "h": 68
+      },
+      "visible": true,
+      "opacity": 1
+    }
+  ]
+}

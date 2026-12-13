@@ -1,3 +1,13 @@
+# 哈吉米 · 公开测试版（本 fork）
+
+**Gemini / Nano Banana 3 生成素材包，Codex 完成构建与角色接入。** 37 层哈吉米测试版素材采用 **CC0-1.0：不用署名，可以自由使用、修改、分发及商用**。这是免费版流程的测试效果，并非制作精度上限。
+
+**[在线体验哈吉米](https://langcore-live2d-studio.togetherconsider.workers.dev/?pkg=fennianwan/langcore-live2d-studio)** · **[制作过程、Free / Pro 说明与运行方法](./public/characters/hajimi/README.md)** · **[哈吉米素材许可](./public/characters/hajimi/LICENSE.md)**
+
+本 fork 基于 **[Misakago / 语核 LangCore Live2D Studio](https://github.com/Misakago/langcore-live2d-studio)**；引擎继续使用原有 **AGPL-3.0-only** 许可，其他角色及素材继续遵循各自授权。
+
+---
+
 <div align="center">
 
 <p>

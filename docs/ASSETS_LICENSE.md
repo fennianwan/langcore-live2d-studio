@@ -1,5 +1,7 @@
 # Assets & Media License / 美术与模型资产协议
 
+> **本 fork 的哈吉米测试版特例（2026-12-13）：** `public/characters/hajimi/` 的角色素材、头像、新建绑定数据与对应角色配置使用 **CC0-1.0**，无需署名，可修改、分发及商用。详见 [该包 LICENSE.md](../public/characters/hajimi/LICENSE.md)。此授权不改变引擎 AGPL-3.0-only 或其他素材许可。
+
 Copyright (c) 2026 Misakago / LangCore Live2D Studio Contributors. All Rights Reserved where applicable.
 
 This repository uses a **Dual-Scope Licensing Model** that separates **Source Code** from **Character Artwork, Model Assets, and Brand Media**.

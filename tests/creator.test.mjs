@@ -3,11 +3,16 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { collectionCreators, parseCreator } from '../src/characters/creator.ts';
 
-test('every bundled pack provides a creator and an HTTPS attribution link', () => {
+test('bundled packs provide HTTPS creator credits unless dedicated under CC0', () => {
   const dir = new URL('../src/characters/', import.meta.url);
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
     if (!entry.isDirectory()) continue;
     const pack = JSON.parse(readFileSync(new URL(entry.name + '/pack.json', dir), 'utf8'));
+    if (pack.license === 'CC0-1.0' && pack.creator === undefined) {
+      const license = new URL(`../public/characters/${entry.name}/LICENSE.md`, import.meta.url);
+      assert.match(readFileSync(license, 'utf8'), /CC0 1\.0 Universal/, entry.name);
+      continue;
+    }
     assert.ok(parseCreator(pack.creator), entry.name);
   }
 });

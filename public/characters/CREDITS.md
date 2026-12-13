@@ -45,3 +45,9 @@ Pick them from the "AI Girls" tab of the character picker. Each pack keeps its o
 | [MiniMax 娘](https://langcore-live2d-studio.togetherconsider.workers.dev/?char=ai-minimax) | ZipZipPipe | [Pixiv p15](https://www.pixiv.net/artworks/148186519) | 作者开放分享声明（非商用） · [LICENSE](./ai-minimax/LICENSE.md) |
 | [Mistral 娘](https://langcore-live2d-studio.togetherconsider.workers.dev/?char=ai-mistral) | ZipZipPipe | [Pixiv p9](https://www.pixiv.net/artworks/148186519) | 作者开放分享声明（非商用） · [LICENSE](./ai-mistral/LICENSE.md) |
 | [Seedance 娘](https://langcore-live2d-studio.togetherconsider.workers.dev/?char=ai-seed) | ZipZipPipe | [Pixiv p10](https://www.pixiv.net/artworks/148186519) | 作者开放分享声明（非商用） · [LICENSE](./ai-seed/LICENSE.md) |
+
+## 本 fork 新增：哈吉米测试版 / Hajimi test pack
+
+[哈吉米](./hajimi/README.md) 的 37 层素材、头像和新建绑定数据由发布者按 **CC0-1.0** 公开，**无需署名，允许修改、分发及商用**，不适用本页其他角色的 CC BY-NC-ND 条款。[具体许可](./hajimi/LICENSE.md)。
+
+Gemini / Nano Banana 3 生成素材包，Codex 完成工程构建与绑定接入；基础引擎来自 [Misakago / 语核 LangCore Live2D Studio](https://github.com/Misakago/langcore-live2d-studio)，代码保留 AGPL-3.0-only。制作工具和原项目说明用于记录来源，不为哈吉米素材另加署名要求。
