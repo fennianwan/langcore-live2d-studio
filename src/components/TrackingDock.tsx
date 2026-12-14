@@ -1,3 +1,4 @@
+import { GazeLaserControl, type GazeLaserControlProps } from './GazeLaserControl';
 import React, { useState } from 'react';
 import {
   ChevronDown,
@@ -40,6 +41,7 @@ import { isDockSourceTelemetryActive } from '../engine/trackingSourceState';
 import { countWornOutfitAccessories } from '../characters/outfitAccessories';
 
 interface TrackingDockProps {
+  gazeLaser?: GazeLaserControlProps;
   activeExpressionId: string;
   onSelectExpression: (id: string) => void;
   activeVowelId: VowelPreset['id'] | null;
@@ -79,6 +81,7 @@ interface TrackingDockProps {
 }
 
 export const TrackingDock: React.FC<TrackingDockProps> = React.memo(({
+  gazeLaser,
   activeExpressionId,
   onSelectExpression,
   activeVowelId,
@@ -653,6 +656,8 @@ export const TrackingDock: React.FC<TrackingDockProps> = React.memo(({
             </span>
           </button>
         )}
+
+        {gazeLaser && <GazeLaserControl {...gazeLaser} />}
 
         {/* 4-Button Utility Row: Privacy / Calibrate / Mirror / Audio */}
         <div className="grid grid-cols-4 gap-1">

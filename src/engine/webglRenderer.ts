@@ -4694,6 +4694,32 @@ export class Live2DWebGLRenderer {
     return this.hitPixel[3] >= alphaThreshold;
   }
 
+  private readonly eyeSample = new Float32Array(2);
+
+  /** Sample the final mesh so eye offsets, head deformation and body lean all follow the draw. */
+  public getLiveEyeAnchorsCss(
+    maskEyes?: { readonly L: readonly [number, number]; readonly R: readonly [number, number] } | null,
+    maskPart?: string
+  ): { L: [number, number]; R: [number, number]; scale: number } | null {
+    const m = this.manifest;
+    const w = this.canvas.clientWidth;
+    const h = this.canvas.clientHeight;
+    if (!m || this.disposed || !w || !h || !Number.isFinite(this.cachedZoom)) return null;
+    const scale = Math.min(w / m.canvasWidth, h / m.canvasHeight) * this.cachedZoom;
+    const mask = maskEyes && maskPart ? this.partMap.get(maskPart) : undefined;
+    const pick = (side: 'L' | 'R'): [number, number] => {
+      const center = side === 'L' ? m.eyeLCenter : m.eyeRCenter;
+      const part = mask ?? this.partMap.get(`eye_${side}_iris`) ?? this.partMap.get(`eye_${side}_sclera`);
+      const [x, y] = mask && maskEyes ? maskEyes[side] : center;
+      if (part) sampleGridInto(part.grid, x, y, this.eyeSample);
+      return [
+        w * (1 + this.cachedPanX) / 2 + ((part ? this.eyeSample[0] : x) - m.canvasWidth / 2) * scale,
+        h * (1 - this.cachedPanY) / 2 + ((part ? this.eyeSample[1] : y) - m.canvasHeight / 2) * scale,
+      ];
+    };
+    return { L: pick('L'), R: pick('R'), scale };
+  }
+
   /** Midpoint of the eyes at rest, in client pixels, in the view last drawn. */
   public faceClientPoint(): { x: number; y: number } | null {
     const m = this.manifest;

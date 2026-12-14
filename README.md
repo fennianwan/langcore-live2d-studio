@@ -1,3 +1,11 @@
+# 仇远双形态 · Kobe 默认电眼
+
+**[在线体验 Kobe 电眼](https://fennianwan.github.io/langcore-live2d-studio/?char=bamboo_sage_kobe)** · **[仇远普通形态](https://fennianwan.github.io/langcore-live2d-studio/?char=bamboo_sage)** · **[操作与制作说明](./public/characters/bamboo_sage/README.md)**
+
+按 **F** 或「切换形态」切换。Kobe 电眼默认开启，跟随鼠标 / 触控；开启面捕后跟随视线。两个形态的原创素材与新建绑定数据采用 **CC0，无需署名，可修改、分发及商用**。Gemini / Nano Banana 3 提供素材，Codex 完成构建，基础引擎为 [语核 LangCore / Misakago](https://github.com/Misakago/langcore-live2d-studio)，代码继续使用 AGPL-3.0-only。本次为公开测试版。
+
+---
+
 # 哈吉米 · 公开测试版（本 fork）
 
 **Gemini / Nano Banana 3 生成素材包，Codex 完成构建与角色接入。** 37 层哈吉米测试版素材采用 **CC0-1.0：不用署名，可以自由使用、修改、分发及商用**。这是免费版流程的测试效果，并非制作精度上限。

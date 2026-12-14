@@ -1,12 +1,14 @@
 {
   "schema": 1,
   "name": {
-    "zh-CN": "哈吉米 · 公开测试版",
-    "en": "Hajimi · Public test pack"
+    "zh-CN": "哈吉米与仇远双形态 · 公开测试版",
+    "en": "Hajimi and Qiuyuan dual forms · Public test packs"
   },
-  "description": "Gemini / Nano Banana 3 素材，Codex 完成构建；基于语核 LangCore。哈吉米素材 CC0，无需署名。",
+  "description": "Gemini / Nano Banana 3 素材，Codex 构建，基于语核 LangCore；哈吉米与仇远双形态，素材 CC0。",
   "license": "CC0-1.0",
   "characters": [
-    "public/characters/hajimi/pack.json"
+    "public/characters/hajimi/pack.json",
+    "public/characters/bamboo_sage/pack.json",
+    "public/characters/bamboo_sage_kobe/pack.json"
   ]
 }

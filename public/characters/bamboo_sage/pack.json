@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "id": "bamboo_sage",
+  "collection": "local",
+  "order": 30,
+  "accent": "#3F8F79",
+  "assetBase": ".",
+  "rig": "rig.json",
+  "avatar": {
+    "candidates": [
+      "avatar.png",
+      "parts/face_base.png"
+    ],
+    "badgeStyle": "portrait"
+  },
+  "render": {
+    "bangsShadow": {
+      "alpha": 0.16,
+      "offsetY": 5
+    },
+    "eyeGaze": {
+      "irisX": 7.5,
+      "irisUpY": 3.0,
+      "irisDownY": 2.8,
+      "pupilX": 7.5,
+      "pupilUpY": 3.0,
+      "pupilDownY": 2.8,
+      "highlightMainX": 8.5,
+      "highlightMainY": 3.4,
+      "highlightSubX": 7.5,
+      "highlightSubY": 3.0
+    }
+  },
+  "license": "CC0-1.0",
+  "forms": [
+    "bamboo_sage",
+    "bamboo_sage_kobe"
+  ],
+  "i18n": {
+    "zh-CN": {
+      "name": "仇远",
+      "studioTitle": "仇远 Studio",
+      "tagline": "墨发高马尾的武侠剑客 · 双形态 A",
+      "featureHint": "按 F 或工具栏「切换形态」一键变身 Kobe 形态；马尾、发带、袍摆物理联动",
+      "keywords": "仇远 一斩足以 竹林贤者 qiuyuan dual form kobe 一斩足以 竹林贤者 竹林 贤者 武侠 剑客 马尾 黑发 青绿发带 双形态 bamboo sage wuxia 换角色 switch character"
+    },
+    "zh-TW": {
+      "name": "仇远",
+      "studioTitle": "仇远 Studio",
+      "tagline": "墨髮高馬尾的武俠劍客 · 雙形態 A",
+      "featureHint": "按 F 或工具列「切換形態」一鍵變身 Kobe 形態；馬尾、髮帶、袍擺物理聯動",
+      "keywords": "仇远 一斩足以 竹林贤者 qiuyuan dual form kobe 竹林賢者 武俠 劍客 馬尾 黑髮 雙形態 bamboo sage"
+    },
+    "en": {
+      "name": "仇远",
+      "studioTitle": "仇远 Studio",
+      "tagline": "Wuxia swordsman with an ink-black high ponytail · Form A",
+      "featureHint": "Press F or “Switch form” to swap to the Kobe form; ponytail, ribbons and robe physics",
+      "keywords": "仇远 一斩足以 竹林贤者 qiuyuan dual form kobe bamboo sage wuxia swordsman ponytail black hair teal ribbons dual form switch character"
+    },
+    "ja": {
+      "name": "仇远",
+      "studioTitle": "仇远 Studio",
+      "tagline": "黒髪ポニーテールの武侠剣士 · フォームA",
+      "featureHint": "F キーか「フォーム切替」で Kobe フォームへ；髪・リボン・袍の物理",
+      "keywords": "仇远 一斩足以 竹林贤者 qiuyuan dual form kobe 竹林の賢者 武侠 剣士 ポニーテール 黒髪 フォーム"
+    },
+    "ko": {
+      "name": "仇远",
+      "studioTitle": "仇远 Studio",
+      "tagline": "흑발 하이포니테일 무협 검객 · 폼 A",
+      "featureHint": "F 키나 「폼 전환」으로 Kobe 폼으로 변신; 포니테일·리본·도포 물리",
+      "keywords": "仇远 一斩足以 竹林贤者 qiuyuan dual form kobe 죽림현자 무협 검객 포니테일 흑발 폼"
+    }
+  }
+}

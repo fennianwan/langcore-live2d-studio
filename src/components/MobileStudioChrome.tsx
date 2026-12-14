@@ -1,3 +1,4 @@
+import { GazeLaserControl, type GazeLaserControlProps } from './GazeLaserControl';
 import React, { useLayoutEffect, useRef, useState } from 'react';
 import {
   Compass,
@@ -70,6 +71,7 @@ export type MobileSheetId =
   | null;
 
 interface MobileStudioChromeProps {
+  gazeLaser?: GazeLaserControlProps;
   activeCharacterId: CharacterId;
   onSelectCharacter: (id: CharacterId) => void;
   characterLoading?: boolean;
@@ -164,6 +166,7 @@ const DOCK_TABS: Array<{ id: Exclude<MobileSheetId, null>; icon: React.ReactNode
 ];
 
 export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = React.memo(({
+  gazeLaser,
   activeCharacterId,
   onSelectCharacter,
   characterLoading = false,
@@ -749,6 +752,7 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = React.memo(
                   </button>
                 </div>
 
+                {gazeLaser && <GazeLaserControl {...gazeLaser} />}
                 <div className="grid grid-cols-4 gap-1.5">
                   <button
                     type="button"

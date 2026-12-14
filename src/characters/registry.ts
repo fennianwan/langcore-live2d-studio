@@ -1,3 +1,4 @@
+import { parseForms, parseLaserEyes } from './packEffects';
 import { parseCreator } from './creator';
 import type {
   CharacterId,
@@ -175,6 +176,8 @@ function parseCharacterPack(raw: unknown, sourcePath: string): CharacterPack {
     },
     props,
     license,
+    forms: parseForms(raw.forms, id, sourcePath),
+    laserEyes: parseLaserEyes(raw.laserEyes, sourcePath),
     i18n,
   };
 }

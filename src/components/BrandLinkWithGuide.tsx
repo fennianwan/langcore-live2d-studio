@@ -9,7 +9,7 @@ export const X_POST_URL = 'https://x.com/misakagogogo/status/2130546112713179347
 export const BILIBILI_URL = 'https://www.bilibili.com/video/BV1vgCez2Ekv/';
 export const QQ_GROUP_URL = 'https://qm.qq.com/q/y1q9qcWsQa';
 export const DISCORD_URL = 'https://discord.gg/8xuhXXWG8';
-export const GITHUB_REPO_URL = 'https://github.com/Misakago/langcore-live2d-studio';
+export const GITHUB_REPO_URL = 'https://github.com/fennianwan/langcore-live2d-studio';
 
 export function useOnlineCount(): number | null {
   const [count, setCount] = useState<number | null>(null);

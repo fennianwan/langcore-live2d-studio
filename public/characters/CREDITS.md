@@ -1,5 +1,9 @@
 # Community character packs
 
+## 本 fork 新增：仇远双形态 / Qiuyuan dual forms
+
+[仇远与 Kobe 测试版](./bamboo_sage/README.md) 的原创素材和新建绑定数据采用 **CC0-1.0**，无需署名。分别参见 [仇远许可](./bamboo_sage/LICENSE.md) 和 [Kobe 许可](./bamboo_sage_kobe/LICENSE.md)，不适用本页其他角色的 CC BY-NC-ND 条款。Gemini / Nano Banana 3 提供素材，Codex 完成构建；基础引擎来自语核 LangCore，代码沿用 AGPL-3.0-only。
+
 Artwork and layered assets retain the original credits and [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/) terms. Studio uses local asset paths and a shared display order. PNGs are unchanged.
 
 胶囊角色可署名用于非商业宣传。商业推广及其他商用须事先取得原作者书面授权。

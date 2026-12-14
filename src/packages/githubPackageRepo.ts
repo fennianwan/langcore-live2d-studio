@@ -1,3 +1,4 @@
+import { parseForms, parseLaserEyes } from '../characters/packEffects.ts';
 import { parseCreator } from '../characters/creator.ts';
 import type {
   CharacterId,
@@ -356,6 +357,8 @@ export function parseRemoteCharacterPack(
     schema: 1,
     creator: parseCreator(raw.creator),
     id: namespacedId,
+    forms: parseForms(raw.forms, rawCharId as CharacterId, opts.packPath)?.map(id => `gh:${opts.repo.spec}:${id}` as CharacterId),
+    laserEyes: parseLaserEyes(raw.laserEyes, opts.packPath),
     order: opts.order ?? 100,
     accent,
     assetBase: fullAssetBaseUrl,

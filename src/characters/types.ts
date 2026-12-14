@@ -92,6 +92,18 @@ export interface CharacterRemoteSource {
   readonly fallbackRepoBaseUrl?: string;
 }
 
+export interface LaserEyesConfig {
+  readonly defaultOn?: boolean;
+  readonly color: string;
+  readonly glow: string;
+  readonly core: string;
+  readonly maskPart?: string;
+  readonly maskEyes?: {
+    readonly L: readonly [number, number];
+    readonly R: readonly [number, number];
+  };
+}
+
 export interface CharacterPack {
   readonly schema: 1;
   readonly creator?: Creator;
@@ -107,6 +119,8 @@ export interface CharacterPack {
   readonly render: CharacterRenderConfig;
   readonly props: readonly CharacterPropSpec[];
   readonly license: string;
+  readonly forms?: readonly CharacterId[];
+  readonly laserEyes?: LaserEyesConfig;
   readonly i18n: Partial<Record<PackLocale, CharacterPackCopy>> & {
     readonly 'zh-CN': CharacterPackCopy;
     readonly en: CharacterPackCopy;

@@ -51,6 +51,10 @@ import {
   resolvePropLabel,
   unregisterRemoteCharacterPacks,
 } from './characters/registry';
+import { FORM_SWITCH_LABEL, resolveNextFormId } from './characters/forms';
+import type { LaserEyesConfig } from './characters/types';
+import { LaserEyesOverlay } from './engine/laserEyes';
+import { FormSwitchFlash } from './components/FormSwitchFlash';
 import { loadCharacterRigWithFallback } from './characters/remoteRigLoader';
 import { resolveCharacterSelection } from './characters/selection';
 import { countWornOutfitAccessories, resolveOutfitAccessoryIds } from './characters/outfitAccessories';
@@ -892,6 +896,18 @@ export function App() {
     [targetCharacterId]
   );
   const activePack = findCharacterPack(selection.activeId) ?? requestedPack;
+  const laserCanvasRef = useRef<HTMLCanvasElement | null>(null);
+  const laserRef = useRef<LaserEyesOverlay | null>(null);
+  const [gazeLaserEnabled, setGazeLaserEnabled] = useState(false);
+  const gazeLaserEnabledRef = useRef(false);
+  gazeLaserEnabledRef.current = gazeLaserEnabled;
+  const gazeBurnTargetRef = useRef<{ x: number; y: number } | null>(null);
+  const laserConfigRef = useRef<LaserEyesConfig | null>(null);
+  const stageEffectsVisible = !isObsMode && !petStatus.open && !miniStageOpen && !holoCardOpen && !sarCardOpen && !regionFeedbackOpen;
+  const laserConfig = stageEffectsVisible && shownCharacterId === targetCharacterId ? activePack.laserEyes ?? null : null;
+  laserConfigRef.current = laserConfig;
+  const nextFormId = resolveNextFormId(activePack, (id) => Boolean(findCharacterPack(id)));
+  const [formFlashKey, setFormFlashKey] = useState(0);
   const activeCopy = useMemo(() => resolvePackCopy(activePack, locale), [activePack, locale]);
   const capabilities = manifest?.capabilities ?? EMPTY_CAPABILITIES;
   const outfitAccessoryIds = useMemo(
@@ -2196,6 +2212,35 @@ export function App() {
         rendererRef.current?.render(finalParams, effectiveOpts);
       }
 
+      const laser = laserRef.current;
+      const config = laserConfigRef.current;
+      if (laser?.enabled) {
+        const maskOn = config?.maskPart && partStatesRef.current[config.maskPart]?.visible;
+        const origins = config
+          ? rendererRef.current?.getLiveEyeAnchorsCss(maskOn ? config.maskEyes : null, maskOn ? config.maskPart : undefined) ?? null
+          : null;
+        const rect = canvasRef.current?.getBoundingClientRect() ?? null;
+        const tracked = mode === 'webcam';
+        const valid = gazeLaserEnabledRef.current && origins !== null && rect !== null &&
+          (!tracked || (latestTelemetry?.active === true && latestTelemetry.faceDetected)) &&
+          Number.isFinite(finalParams.ParamEyeBallX) && Number.isFinite(finalParams.ParamEyeBallY);
+        if (valid && rect) {
+          const aim = tracked ? { x: finalParams.ParamEyeBallX, y: finalParams.ParamEyeBallY } : cursorTargetRef.current;
+          const x = rect.left + rect.width * (0.5 + Math.max(-1, Math.min(1, aim.x)) * (tracked ? 0.44 : 0.5));
+          const y = rect.top + rect.height * (0.5 - Math.max(-1, Math.min(1, aim.y)) * (tracked ? 0.44 : 0.5));
+          const target = gazeBurnTargetRef.current ?? { x, y };
+          const alpha = 1 - Math.exp(-12 * dt);
+          target.x += (x - target.x) * alpha;
+          target.y += (y - target.y) * alpha;
+          gazeBurnTargetRef.current = target;
+          laser.setTarget(target.x, target.y);
+        } else {
+          gazeBurnTargetRef.current = null;
+        }
+        laser.setFiring(valid);
+        laser.step(dt, origins, rect);
+      }
+
       uiSyncAccum += dt;
       const detectedChanged =
         latestTelemetry !== null && latestTelemetry.faceDetected !== lastDetectedState;
@@ -2421,6 +2466,50 @@ export function App() {
     },
     [applyTrackingConfigPatch]
   );
+
+  const handleSwitchForm = useCallback(() => {
+    if (!stageEffectsVisible || !nextFormId || isSwitchingCharacter) return;
+    laserRef.current?.clear();
+    setFormFlashKey(key => key + 1);
+    handleSelectCharacter(nextFormId);
+  }, [stageEffectsVisible, nextFormId, isSwitchingCharacter, handleSelectCharacter]);
+
+  useEffect(() => {
+    if (!laserCanvasRef.current) return;
+    const laser = new LaserEyesOverlay(laserCanvasRef.current);
+    laserRef.current = laser;
+    return () => { laser.dispose(); laserRef.current = null; };
+  }, []);
+
+  useEffect(() => {
+    laserRef.current?.setStyle(laserConfig);
+    laserRef.current?.setFiring(false);
+    gazeBurnTargetRef.current = null;
+  }, [laserConfig]);
+
+  // Entering a form restores that pack's default. Switching tracking modes does not override the user's toggle.
+  useEffect(() => {
+    const enabled = activePack.laserEyes?.defaultOn === true;
+    gazeLaserEnabledRef.current = enabled;
+    setGazeLaserEnabled(enabled);
+    gazeBurnTargetRef.current = null;
+  }, [activePack.id, activePack.laserEyes?.defaultOn]);
+
+  const handleToggleGazeLaser = useCallback(() => {
+    if (!laserConfig) return;
+    const next = !gazeLaserEnabledRef.current;
+    gazeLaserEnabledRef.current = next;
+    setGazeLaserEnabled(next);
+    gazeBurnTargetRef.current = null;
+    laserRef.current?.setFiring(false);
+  }, [laserConfig]);
+
+  const gazeLaser = laserConfig ? {
+    enabled: gazeLaserEnabled,
+    trackingActive: trackingMode === 'webcam',
+    faceDetected: telemetry.active && telemetry.faceDetected,
+    onToggle: handleToggleGazeLaser,
+  } : undefined;
 
   const handleCancelPrivacyOff = useCallback(() => {
     setPrivacyConfirmOpen(false);
@@ -4096,6 +4185,7 @@ export function App() {
   // Desktop drag pan (guarded strictly to canvas clicks so HUD buttons inside <main> never start drags)
   const handleStageMouseDown = (e: React.MouseEvent) => {
     if (e.button !== 0 || e.target !== canvasRef.current) return;
+    if (gazeLaserEnabledRef.current && laserConfigRef.current && !e.shiftKey) return;
     isDraggingRef.current = true;
     dragStartRef.current = {
       x: e.clientX,
@@ -4396,6 +4486,9 @@ export function App() {
       if (e.key === '?') {
         e.preventDefault();
         setShortcutsOpen(true);
+      } else if (lower === 'f' && nextFormId && !e.repeat) {
+        e.preventDefault();
+        handleSwitchForm();
       } else if (lower === 'm' && CHARACTER_PACKS.length > 1) {
         e.preventDefault();
         handleSelectCharacter(getNextCharacterId(targetCharacterId));
@@ -4445,6 +4538,8 @@ export function App() {
     handleResetParams,
     handleResetView,
     handleSelectCharacter,
+    handleSwitchForm,
+    nextFormId,
     handleSelectExpression,
     handleToggleChrome,
     handleToggleInspector,
@@ -4547,6 +4642,7 @@ export function App() {
           {!holoCardOpen && (
             <>
               <TrackingDock
+                gazeLaser={gazeLaser}
                 activeExpressionId={activeExpressionId}
                 onSelectExpression={handleSelectExpression}
                 activeVowelId={activeVowelId}
@@ -4622,6 +4718,7 @@ export function App() {
       {!isObsMode && isMobile && !holoCardOpen && (
         <div inert={mobileChromeOff} aria-hidden={mobileChromeOff} className={mobileChromeOff ? 'chrome-off' : 'contents'}>
         <MobileStudioChrome
+          gazeLaser={gazeLaser}
           quickActions={quickActions}
           weChatButton={weChatButton}
           revealGroup={parameterTarget?.group}
@@ -4687,6 +4784,20 @@ export function App() {
         </div>
       )}
 
+      {stageEffectsVisible && nextFormId && (
+        <div data-character-effects className="fixed left-1/2 z-30 -translate-x-1/2 flex gap-2" style={{ top: isMobile ? '116px' : '78px' }}>
+          <button type="button" onClick={handleSwitchForm} disabled={isSwitchingCharacter}
+            className="md3-interactive px-4 h-9 rounded-full hig-material text-xs font-semibold disabled:opacity-50">
+            {FORM_SWITCH_LABEL[locale]}
+          </button>
+          {gazeLaser && <button type="button" data-laser-toggle aria-pressed={gazeLaserEnabled} onClick={handleToggleGazeLaser}
+            className="md3-interactive px-4 h-9 rounded-full hig-material text-xs font-semibold"
+            style={gazeLaserEnabled ? { background: '#a92b20', color: '#fff3d6' } : undefined}>
+            {locale === 'zh-CN' || locale === 'zh-TW' ? (gazeLaserEnabled ? '关闭电眼' : '开启电眼') : (gazeLaserEnabled ? 'Lasers off' : 'Lasers on')}
+          </button>}
+        </div>
+      )}
+
       {/* Full-Bleed Live2D WebGL2 Stage (Mouse + Multi-Touch Pinch/Pan/Follow) */}
       <main
         data-tour="stage"
@@ -4729,6 +4840,11 @@ export function App() {
             transform: isSwitchingCharacter ? 'scale(0.985)' : 'scale(1)',
           }}
         />
+
+        <canvas ref={laserCanvasRef} data-laser-overlay aria-hidden="true"
+          className="absolute inset-0 w-full h-full pointer-events-none z-20"
+          style={{ visibility: laserConfig ? 'visible' : 'hidden' }} />
+        {formFlashKey > 0 && <FormSwitchFlash key={formFlashKey} />}
 
         {holoCardOpen && !isObsMode && !petStatus.open && !miniStageOpen && (
           <Suspense fallback={null}>

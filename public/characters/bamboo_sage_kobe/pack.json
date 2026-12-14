@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "id": "bamboo_sage_kobe",
+  "collection": "local",
+  "order": 31,
+  "accent": "#C8402E",
+  "assetBase": ".",
+  "rig": "rig.json",
+  "avatar": {
+    "candidates": [
+      "avatar.png",
+      "parts/face_base.png"
+    ],
+    "badgeStyle": "portrait"
+  },
+  "render": {
+    "bangsShadow": {
+      "alpha": 0.12,
+      "offsetY": 5
+    },
+    "eyeGaze": {
+      "irisX": 6.0,
+      "irisUpY": 2.4,
+      "irisDownY": 2.4,
+      "pupilX": 6.0,
+      "pupilUpY": 2.4,
+      "pupilDownY": 2.4,
+      "highlightMainX": 7.0,
+      "highlightMainY": 2.8,
+      "highlightSubX": 6.0,
+      "highlightSubY": 2.4
+    }
+  },
+  "license": "CC0-1.0",
+  "forms": [
+    "bamboo_sage",
+    "bamboo_sage_kobe"
+  ],
+  "laserEyes": {
+    "color": "#ff2a1f",
+    "glow": "#ff6a2a",
+    "core": "#fff3d6",
+    "maskPart": "glasses_photo_mask",
+    "maskEyes": {
+      "L": [
+        875.2,
+        318.4
+      ],
+      "R": [
+        791.4,
+        317.2
+      ]
+    },
+    "defaultOn": true
+  },
+  "props": [
+    {
+      "id": "glasses_photo_mask",
+      "icon": "🎭",
+      "attach": "head",
+      "label": {
+        "zh-CN": "照片遮罩",
+        "zh-TW": "照片遮罩",
+        "en": "Photo Mask",
+        "ja": "写真マスク",
+        "ko": "사진 마스크"
+      },
+      "keywords": "遮罩 面具 照片 脸 mask photo face kobe"
+    }
+  ],
+  "i18n": {
+    "zh-CN": {
+      "name": "仇远·Kobe",
+      "studioTitle": "仇远·Kobe Studio",
+      "tagline": "双形态 B · 电眼激光",
+      "featureHint": "默认开启电眼；鼠标或触控瞄准，面捕时跟随视线；F 切换形态，可开关照片遮罩",
+      "keywords": "仇远 一斩足以 竹林贤者 qiuyuan dual form kobe 一斩足以 kobe 科比 激光 电眼 镭射眼 遮罩 照片 竹林贤者 双形态 laser eyes"
+    },
+    "zh-TW": {
+      "name": "仇远·Kobe",
+      "studioTitle": "仇远·Kobe Studio",
+      "tagline": "雙形態 B · 電眼雷射",
+      "featureHint": "預設開啟電眼；滑鼠或觸控瞄準，面捕時跟隨視線；F 切換形態，可開關照片遮罩",
+      "keywords": "仇远 一斩足以 竹林贤者 qiuyuan dual form kobe kobe 雷射 電眼 遮罩 竹林賢者"
+    },
+    "en": {
+      "name": "仇远·Kobe",
+      "studioTitle": "仇远·Kobe Studio",
+      "tagline": "Form B · laser eyes",
+      "featureHint": "Eye lasers are on by default. Aim with the pointer or face-tracked gaze; F switches form; optional photo mask.",
+      "keywords": "仇远 一斩足以 竹林贤者 qiuyuan dual form kobe kobe laser eyes photo mask bamboo sage dual form"
+    },
+    "ja": {
+      "name": "仇远·Kobe",
+      "studioTitle": "仇远·Kobe Studio",
+      "tagline": "フォームB · 目からレーザー",
+      "featureHint": "目レーザーは初期状態でON。ポインターまたは顔トラッキングの視線で照準。Fでフォーム切替。",
+      "keywords": "仇远 一斩足以 竹林贤者 qiuyuan dual form kobe kobe レーザー 目 マスク"
+    },
+    "ko": {
+      "name": "仇远·Kobe",
+      "studioTitle": "仇远·Kobe Studio",
+      "tagline": "폼 B · 눈 레이저",
+      "featureHint": "눈 레이저 기본 켜짐. 포인터 또는 페이스 트래킹 시선으로 조준. F로 폼 전환.",
+      "keywords": "仇远 一斩足以 竹林贤者 qiuyuan dual form kobe kobe 레이저 눈 마스크"
+    }
+  }
+}
