@@ -61,4 +61,3 @@ export function parseLaserEyes(raw: unknown, sourcePath: string): LaserEyesConfi
   }
   return cfg;
 }
-
